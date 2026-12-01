@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'self'">
+    <title>FoodReady</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">Food<span>Ready</span></div>
+        <nav id="navigation" aria-label="Разделы" hidden>
+            <button type="button" class="tab" id="show-menu">Меню</button>
+            <button type="button" class="tab" id="show-orders">Мои заказы</button>
+            <button type="button" class="secondary" id="logout">Выйти</button>
+        </nav>
+    </div>
+</header>
+<main>
+    <section id="login-screen" class="login-screen" aria-labelledby="login-title">
+        <form id="login-form" class="panel login" method="post">
+            <h1 id="login-title">Вход в систему</h1>
+            <p class="muted">Используйте демонстрационную учётную запись клиента или сотрудника.</p>
+            <label for="login">Логин</label>
+            <input id="login" name="login" autocomplete="username" required>
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <p id="login-error" class="error" role="alert" hidden></p>
+            <button type="submit" id="login-submit">Войти</button>
+        </form>
+    </section>
+    <p id="feedback" class="feedback" role="status" hidden></p>
+    <section id="menu-screen" aria-labelledby="menu-title" hidden>
+        <h1 id="menu-title">Меню</h1>
+        <p class="muted subtitle">Выберите блюда для самовывоза</p>
+        <div class="menu-layout">
+            <div id="menu-list" class="menu-list"></div>
+            <aside class="panel cart" aria-labelledby="cart-title">
+                <h2 id="cart-title">Ваш заказ</h2>
+                <ul id="cart-items" class="cart-items"></ul>
+                <p class="total"><span>Итого</span><strong id="cart-total">0 ₽</strong></p>
+                <button id="place-order" type="button" disabled>Оформить заказ</button>
+                <p class="muted">Оплата в кафе при получении.</p>
+            </aside>
+        </div>
+    </section>
+    <section id="orders-screen" aria-labelledby="orders-title" hidden>
+        <div class="page-heading">
+            <h1 id="orders-title" tabindex="-1">Мои заказы</h1>
+            <button type="button" class="secondary" id="refresh">Обновить</button>
+        </div>
+        <p id="notification-error" class="error" role="status" hidden></p>
+        <div id="orders-list" class="orders-list"></div>
+    </section>
+</main>
+<dialog id="cancel-dialog" aria-labelledby="cancel-title">
+    <form id="cancel-form">
+        <h2 id="cancel-title">Отмена заказа</h2>
+        <label for="reason">Причина отмены</label>
+        <textarea id="reason" name="reason" rows="3" maxlength="255" required></textarea>
+        <p id="cancel-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+            <button type="button" class="secondary" id="cancel-back">Назад</button>
+            <button type="submit" class="danger" id="cancel-submit">Отменить заказ</button>
+        </div>
+    </form>
+</dialog>
+</body>
+</html>

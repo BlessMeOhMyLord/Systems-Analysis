@@ -1,0 +1,41 @@
+server:
+  port: ${PORT:8081}
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: ${NOTIFICATION_DB_URL:jdbc:postgresql://localhost:5432/foodready_notifications}
+    username: ${NOTIFICATION_DB_USER:foodready_notification}
+    password: ${NOTIFICATION_DB_PASSWORD:notification_local}
+  jackson:
+    deserialization:
+      fail-on-numbers-for-enums: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: foodready-notification-v1
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: record
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+foodready:
+  accounts:
+    - id: 00000000-0000-4000-8000-000000000101
+      login: client
+      password-hash: '$2a$10$AbAIyCJ6SnqCWw5SmRxfYuiKoE86pxpRMM0gTRBuXPLxSZdRkBKky'
+      role: CUSTOMER
+    - id: 00000000-0000-4000-8000-000000000102
+      login: client2
+      password-hash: '$2a$10$HCDZrN2P7ZbK9DVfJeWKo.mCJmnhftIcaE9M8jD6lTglUlDB8BbHG'
+      role: CUSTOMER
+    - id: 00000000-0000-4000-8000-000000000103
+      login: staff
+      password-hash: '$2a$10$81DBqzcWWa.uzhCcetmh.eW9w8aS0UXDsHSugD4thn/OK9PsyOuxu'
+      role: EMPLOYEE

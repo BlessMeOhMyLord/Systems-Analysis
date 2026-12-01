@@ -1,0 +1,35 @@
+server:
+  port: ${PORT:8080}
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: ${ORDER_DB_URL:jdbc:postgresql://localhost:5432/foodready_orders}
+    username: ${ORDER_DB_USER:foodready_order}
+    password: ${ORDER_DB_PASSWORD:order_local}
+  mvc:
+    problemdetails:
+      enabled: true
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+      fail-on-numbers-for-enums: true
+  kafka:
+    admin:
+      fail-fast: true
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        max.block.ms: 5000
+        request.timeout.ms: 4000
+        delivery.timeout.ms: 8000
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+foodready:
+  notification-url: ${NOTIFICATION_SERVICE_URL:http://localhost:8081}
